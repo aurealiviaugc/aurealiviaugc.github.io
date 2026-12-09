@@ -16,6 +16,8 @@
 <meta property="og:image" content="https://aurealiviaugc.github.io/img/capa.jpg">
 <meta property="og:image:alt" content="Áurea Lívia, criadora de conteúdo UGC">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Umami (analytics): só conta visitas no site publicado, não na prévia local -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="497d72f6-6cc9-458f-b37d-1950322efc27" data-domains="aurealiviaugc.github.io"></script>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -298,7 +300,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;op
     <a href="#capa" class="logo" id="logo"></a>
     <nav><a href="#sobre" data-i18n="navSobre">Sobre mim</a><a href="#nichos" data-i18n="navNichos">Nichos</a><a href="#servicos" data-i18n="navServicos">Serviços</a><a href="#marcas" id="linkMarcas" data-i18n="navMarcas">O que as marcas falam</a><a href="#contato" data-i18n="navContato">Contato</a></nav>
     <div class="direita">
-      <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true">PT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" aria-pressed="true" data-umami-event="Troca de idioma" data-umami-event-idioma="PT">PT</button><button type="button" data-lang="en" aria-pressed="false" data-umami-event="Troca de idioma" data-umami-event-idioma="EN">EN</button></div>
       <a href="#contato" class="btn preto" data-i18n="falar">Falar comigo</a>
     </div>
   </div>
@@ -398,7 +400,7 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;op
 
 <footer><div class="wrap"><b id="rodapeNome"></b><span data-i18n="rodape">UGC creator · ✦ Brilho formada pela Rafa Chagas</span></div></footer>
 
-<a class="zap" id="zap" href="#contato" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a>
+<a class="zap" id="zap" href="#contato" target="_blank" rel="noopener" aria-label="WhatsApp" data-umami-event="WhatsApp flutuante"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28z"/></svg></a>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Vídeo"><button class="fechar" id="fechar" aria-label="Fechar">×</button><video id="modalVid" controls playsinline></video></div>
 
@@ -602,16 +604,16 @@ function render(lang){
   if(!D.elogios.length&&!D.marcas.length){$("marcas").style.display="none";$("linkMarcas").style.display="none";}
 
   const zap=t=>`https://wa.me/${esc(D.whatsapp)}?text=${encodeURIComponent(t)}`;
-  $("servGrid").innerHTML=(D.servicos||[]).map(s=>`<div class="serv${s.foco?" foco":""}">${s.foco?`<span class="tag">${U.foco}</span>`:""}
+  $("servGrid").innerHTML=(D.servicos||[]).map((s,i)=>`<div class="serv${s.foco?" foco":""}">${s.foco?`<span class="tag">${U.foco}</span>`:""}
     <span class="ic">${ICONES[s.icone]||ICONES.video}</span><h3>${esc(s.nome)}</h3><p>${esc(s.texto)}</p>
     <ul>${s.itens.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>
-    <a class="btn ${s.foco?"preto":"linha"}" href="${D.whatsapp?zap(U.msgServ(D.nome,s.nome)):"#contato"}" target="_blank" rel="noopener">${U.proposta}</a></div>`).join("");
+    <a class="btn ${s.foco?"preto":"linha"}" href="${D.whatsapp?zap(U.msgServ(D.nome,s.nome)):"#contato"}" target="_blank" rel="noopener" data-umami-event="Solicitar proposta" data-umami-event-servico="${esc((DADOS.servicos[i]||s).nome)}">${U.proposta}</a></div>`).join("");
   $("passos").innerHTML=(D.passos||[]).map(([etapa,tit,txt],i)=>`<div class="passo"><span class="n">0${i+1}</span><small>${esc(etapa)}</small><h3>${esc(tit)}</h3><p>${esc(txt)}</p></div>`).join("");
   if(D.whatsapp){$("zap").href=zap(U.msg(D.nome));$("zap").setAttribute("aria-label",U.whats)}else $("zap").style.display="none";
 
   const msg=encodeURIComponent(U.msg(D.nome));
-  $("ctasContato").innerHTML=(D.whatsapp?`<a class="btn preto" href="https://wa.me/${esc(D.whatsapp)}?text=${msg}" target="_blank" rel="noopener">${U.whats}</a>`:`<a class="btn preto" href="mailto:${esc(D.email)}?subject=${encodeURIComponent(U.assunto)}&body=${msg}">${U.orcamento}</a>`)+
-    `<a class="btn linha" href="https://instagram.com/${esc(D.instagram)}" target="_blank" rel="noopener">@${esc(D.instagram)}</a>`;
+  $("ctasContato").innerHTML=(D.whatsapp?`<a class="btn preto" href="https://wa.me/${esc(D.whatsapp)}?text=${msg}" target="_blank" rel="noopener" data-umami-event="WhatsApp contato">${U.whats}</a>`:`<a class="btn preto" href="mailto:${esc(D.email)}?subject=${encodeURIComponent(U.assunto)}&body=${msg}">${U.orcamento}</a>`)+
+    `<a class="btn linha" href="https://instagram.com/${esc(D.instagram)}" target="_blank" rel="noopener" data-umami-event="Instagram">@${esc(D.instagram)}</a>`;
   $("duvidas").innerHTML=D.duvidas.map(([q,a])=>`<div><h4>${esc(q)}</h4><p>${esc(a)}</p></div>`).join("");
   $("rodapeNome").textContent=D.nome;
 
@@ -652,7 +654,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-anda]");if
 document.addEventListener("mouseover",e=>{const c=e.target.closest(".vid.tem");if(!c||c.classList.contains("tocando"))return;c.querySelector("video").play().then(()=>c.classList.add("tocando")).catch(()=>{})});
 document.addEventListener("mouseout",e=>{const c=e.target.closest(".vid.tem");if(!c||c.contains(e.relatedTarget))return;c.querySelector("video").pause();c.classList.remove("tocando")});
 const modal=$("modal"),mv=$("modalVid");
-function abre(src){mv.src=src;modal.classList.add("on");mv.play()}
+function abre(src){mv.src=src;modal.classList.add("on");mv.play();
+  try{window.umami&&umami.track("Vídeo assistido",{video:src.split("/").pop().replace(".mp4","")})}catch(e){}}
 function fecha(){mv.pause();mv.removeAttribute("src");mv.load();modal.classList.remove("on")}
 document.addEventListener("click",e=>{const c=e.target.closest(".vid.tem");if(c)abre(c.dataset.src)});
 document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".vid.tem");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();abre(c.dataset.src)}if(e.key==="Escape")fecha()});
