@@ -245,6 +245,26 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;op
 .nota-sobre{bottom:-70px;right:18px;rotate:-5deg}
 .nota-sobre svg{left:-6px;top:-60px}
 /* dúvidas frequentes como bilhetes presos com fita */
+/* formulário de contato (Formspree) — cartão tipo bilhete com fita */
+.form-cab{text-align:center;margin-top:48px}
+.form-cab span{font-family:"Dancing Script",cursive;font-size:30px;color:var(--roxo)}
+.form-lead{position:relative;max-width:640px;margin:22px auto 0;text-align:left;background:#EEE9DD;border-radius:6px;box-shadow:0 10px 26px rgba(39,18,9,.10);padding:36px 30px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.form-lead::before{content:"";position:absolute;top:-12px;left:50%;width:96px;height:24px;translate:-50% 0;rotate:-3deg;background:rgba(138,154,91,.42);clip-path:polygon(3% 0,97% 8%,100% 50%,95% 100%,2% 92%,0 50%)}
+.form-lead label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;color:var(--apoio)}
+.form-lead label.cheio{grid-column:1/-1}
+.form-lead input,.form-lead select,.form-lead textarea{font:inherit;font-size:14px;color:var(--texto);background:#F6F3EC;border:1px solid var(--linha);border-radius:10px;padding:11px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+.form-lead textarea{min-height:110px;resize:vertical}
+.form-lead input:focus,.form-lead select:focus,.form-lead textarea:focus{outline:0;border-color:var(--preto);box-shadow:0 0 0 3px rgba(201,153,81,.25)}
+.form-lead .opc{font-weight:400;opacity:.75}
+.form-lead .rodape-form{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.form-lead .btn{border:0}
+.form-lead .btn[disabled]{opacity:.6;cursor:wait}
+.form-lead .status{font-size:13px;color:var(--apoio)}
+.form-lead .status.erro{color:#9B3B22}
+.form-lead .mel{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-lead.enviado{display:block;text-align:center;padding:44px 30px}
+.form-lead .obrigada{font-family:"Dancing Script",cursive;font-size:34px;color:var(--roxo);line-height:1.1;margin-bottom:8px}
+@media (max-width:600px){.form-lead{grid-template-columns:1fr;padding:32px 20px 24px}}
 .duvidas-cab{text-align:center;margin-top:64px}
 .duvidas-cab span{font-family:"Dancing Script",cursive;font-size:32px;color:var(--roxo)}
 .contato .duvidas{gap:22px;margin-top:26px}
@@ -393,6 +413,19 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;op
     <h2 data-i18n="contatoTitulo">Bora fazer o vídeo da <em>sua marca</em>?</h2>
     <p class="sub" data-i18n="contatoSub">Me conta o que você vende e o que precisa. Respondo com a proposta.</p>
     <div class="ctas" id="ctasContato"></div>
+    <div class="form-cab"><span data-i18n="formCab">ou me deixa seu contato aqui</span></div>
+    <form class="form-lead" id="formLead" action="https://formspree.io/f/mjyrglop" method="POST">
+      <label><span data-i18n="fNome">Seu nome</span><input name="nome" autocomplete="name" required></label>
+      <label><span data-i18n="fMarca">Marca / empresa</span><input name="marca" autocomplete="organization" required></label>
+      <label><span data-i18n="fEmail">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+      <label><span><span data-i18n="fZap">WhatsApp</span> <span class="opc" data-i18n="fOpc">(opcional)</span></span><input type="tel" name="whatsapp" autocomplete="tel"></label>
+      <label class="cheio"><span data-i18n="fServ">O que você precisa?</span><select name="servico" id="fServico"></select></label>
+      <label class="cheio"><span data-i18n="fMsg">Me conta sobre o produto e a ideia</span><textarea name="mensagem" required></textarea></label>
+      <label class="mel" aria-hidden="true">Não preencha<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="_subject" value="Novo lead pelo portfólio">
+      <input type="hidden" name="idioma" id="fIdioma" value="pt">
+      <div class="rodape-form"><span class="status" id="fStatus" role="status"></span><button class="btn preto" type="submit" id="fEnviar" data-i18n="fEnviar">Enviar</button></div>
+    </form>
     <div class="duvidas-cab"><span data-i18n="duvidasCab">ficou alguma dúvida?</span></div>
     <div class="duvidas" id="duvidas"></div>
   </div>
@@ -524,6 +557,8 @@ const TEXTOS_EN = {
   contatoTitulo:"Ready to create <em>your brand's</em> video?",
   contatoSub:"Tell me what you sell and what you need. I'll reply with a proposal.",
   rodape:"UGC creator · ✦ Rafa Chagas Brilho graduate",
+  formCab:"or leave your details here", fNome:"Your name", fMarca:"Brand / company", fEmail:"Email",
+  fZap:"WhatsApp", fOpc:"(optional)", fServ:"What do you need?", fMsg:"Tell me about the product and your idea", fEnviar:"Send",
 };
 /* ================================================================= */
 
@@ -539,12 +574,16 @@ const UI={
       whats:"Chamar no WhatsApp", orcamento:"Pedir orçamento", assunto:"Quero um vídeo UGC",
       msg:n=>`Oi, ${n}! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.`,
       foco:"Meu foco", proposta:"Solicitar proposta",
-      msgServ:(n,s)=>`Oi, ${n}! Vi seu portfólio e quero uma proposta de ${s} pra minha marca.`},
+      msgServ:(n,s)=>`Oi, ${n}! Vi seu portfólio e quero uma proposta de ${s} pra minha marca.`,
+      naoSei:"Ainda não sei / quero ajuda pra decidir", enviando:"Enviando…", erro:"Não consegui enviar agora. Tenta de novo ou me chama no WhatsApp.",
+      obrigada:"Recebi, obrigada!", obrigadaTxt:"Vou ler com carinho e te respondo com a proposta em breve."},
   en:{funcao:"UGC creator for", videos:"videos", minimo:"at least 3 videos", ant:"Previous videos", prox:"Next videos", assistir:"Watch",
       whats:"Message me on WhatsApp", orcamento:"Request a quote", assunto:"UGC video request",
       msg:n=>`Hi, ${n}! I saw your portfolio and I'd like to talk about videos for my brand.`,
       foco:"My focus", proposta:"Request a quote",
-      msgServ:(n,s)=>`Hi, ${n}! I saw your portfolio and I'd like a quote for ${s} for my brand.`},
+      msgServ:(n,s)=>`Hi, ${n}! I saw your portfolio and I'd like a quote for ${s} for my brand.`,
+      naoSei:"Not sure yet / I'd like help deciding", enviando:"Sending…", erro:"I couldn't send it right now. Please try again or message me on WhatsApp.",
+      obrigada:"Got it, thank you!", obrigadaTxt:"I'll read it carefully and get back to you with a proposal soon."},
 };
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const ICONES={
@@ -616,6 +655,11 @@ function render(lang){
     `<a class="btn linha" href="https://instagram.com/${esc(D.instagram)}" target="_blank" rel="noopener" data-umami-event="Instagram">@${esc(D.instagram)}</a>`;
   $("duvidas").innerHTML=D.duvidas.map(([q,a])=>`<div><h4>${esc(q)}</h4><p>${esc(a)}</p></div>`).join("");
   $("rodapeNome").textContent=D.nome;
+  if($("fServico")){const sel=$("fServico"),antes=sel.selectedIndex;
+    /* o valor enviado fica sempre em português, pra você ler o e-mail igual */
+    sel.innerHTML=(D.servicos||[]).map((s,i)=>`<option value="${esc((DADOS.servicos[i]||s).nome)}">${esc(s.nome)}</option>`).join("")+`<option value="Ainda não sei">${esc(U.naoSei)}</option>`;
+    if(antes>0)sel.selectedIndex=antes;
+    $("fIdioma").value=en?"en":"pt";}
 
   if(primeira){
     primeira=false;
@@ -659,6 +703,17 @@ function abre(src){mv.src=src;modal.classList.add("on");mv.play();
 function fecha(){mv.pause();mv.removeAttribute("src");mv.load();modal.classList.remove("on")}
 document.addEventListener("click",e=>{const c=e.target.closest(".vid.tem");if(c)abre(c.dataset.src)});
 document.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".vid.tem");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();abre(c.dataset.src)}if(e.key==="Escape")fecha()});
+/* formulário: envia pro Formspree sem sair da página; o lead chega no e-mail */
+$("formLead").addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.currentTarget,U=UI[idioma],bt=$("fEnviar"),st=$("fStatus");
+  bt.disabled=true;st.className="status";st.textContent=U.enviando;
+  try{
+    const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+    if(!r.ok)throw new Error(r.status);
+    try{window.umami&&umami.track("Formulário enviado",{servico:f.servico.value})}catch(e){}
+    f.classList.add("enviado");f.innerHTML=`<p class="obrigada">${esc(U.obrigada)}</p><p>${esc(U.obrigadaTxt)}</p>`;
+  }catch(err){st.className="status erro";st.textContent=U.erro;bt.disabled=false}
+});
 $("fechar").onclick=fecha;modal.addEventListener("click",e=>{if(e.target===modal)fecha()});
 </script>
 </body>
