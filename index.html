@@ -419,8 +419,10 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;op
       <label><span data-i18n="fMarca">Marca / empresa</span><input name="marca" autocomplete="organization" required></label>
       <label><span data-i18n="fEmail">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
       <label><span><span data-i18n="fZap">WhatsApp</span> <span class="opc" data-i18n="fOpc">(opcional)</span></span><input type="tel" name="whatsapp" autocomplete="tel"></label>
+      <label><span data-i18n="fProduto">Qual o produto?</span><input name="produto" required></label>
+      <label><span data-i18n="fPrazo">Pra quando você precisa?</span><select name="prazo" id="fPrazo"></select></label>
       <label class="cheio"><span data-i18n="fServ">O que você precisa?</span><select name="servico" id="fServico"></select></label>
-      <label class="cheio"><span data-i18n="fMsg">Me conta sobre o produto e a ideia</span><textarea name="mensagem" required></textarea></label>
+      <label class="cheio"><span><span data-i18n="fMsg">Quer contar mais alguma coisa?</span> <span class="opc" data-i18n="fOpc">(opcional)</span></span><textarea name="mensagem"></textarea></label>
       <label class="mel" aria-hidden="true">Não preencha<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
       <input type="hidden" name="_subject" value="Novo lead pelo portfólio">
       <input type="hidden" name="idioma" id="fIdioma" value="pt">
@@ -558,7 +560,7 @@ const TEXTOS_EN = {
   contatoSub:"Tell me what you sell and what you need. I'll reply with a proposal.",
   rodape:"UGC creator · ✦ Rafa Chagas Brilho graduate",
   formCab:"Request a quote", fNome:"Your name", fMarca:"Brand / company", fEmail:"Email",
-  fZap:"WhatsApp", fOpc:"(optional)", fServ:"What do you need?", fMsg:"Tell me about the product and your idea", fEnviar:"Send",
+  fZap:"WhatsApp", fOpc:"(optional)", fServ:"What do you need?", fMsg:"Anything else you'd like to share?", fProduto:"Which product?", fPrazo:"When do you need it?", fEnviar:"Send",
 };
 /* ================================================================= */
 
@@ -575,14 +577,14 @@ const UI={
       msg:n=>`Oi, ${n}! Vi seu portfólio e quero conversar sobre vídeos pra minha marca.`,
       foco:"Meu foco", proposta:"Solicitar proposta",
       msgServ:(n,s)=>`Oi, ${n}! Vi seu portfólio e quero uma proposta de ${s} pra minha marca.`,
-      naoSei:"Ainda não sei / quero ajuda pra decidir", enviando:"Enviando…", erro:"Não consegui enviar agora. Tenta de novo ou me chama no WhatsApp.",
+      naoSei:"Ainda não sei / quero ajuda pra decidir", prazos:["Sem pressa","Até 15 dias","Até 30 dias","Tenho uma data certa"], enviando:"Enviando…", erro:"Não consegui enviar agora. Tenta de novo ou me chama no WhatsApp.",
       obrigada:"Recebi, obrigada!", obrigadaTxt:"Vou ler com carinho e te respondo com a proposta em breve."},
   en:{funcao:"UGC creator for", videos:"videos", minimo:"at least 3 videos", ant:"Previous videos", prox:"Next videos", assistir:"Watch",
       whats:"Message me on WhatsApp", orcamento:"Request a quote", assunto:"UGC video request",
       msg:n=>`Hi, ${n}! I saw your portfolio and I'd like to talk about videos for my brand.`,
       foco:"My focus", proposta:"Request a quote",
       msgServ:(n,s)=>`Hi, ${n}! I saw your portfolio and I'd like a quote for ${s} for my brand.`,
-      naoSei:"Not sure yet / I'd like help deciding", enviando:"Sending…", erro:"I couldn't send it right now. Please try again or message me on WhatsApp.",
+      naoSei:"Not sure yet / I'd like help deciding", prazos:["No rush","Within 15 days","Within 30 days","I have a specific date"], enviando:"Sending…", erro:"I couldn't send it right now. Please try again or message me on WhatsApp.",
       obrigada:"Got it, thank you!", obrigadaTxt:"I'll read it carefully and get back to you with a proposal soon."},
 };
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -659,6 +661,9 @@ function render(lang){
     /* o valor enviado fica sempre em português, pra você ler o e-mail igual */
     sel.innerHTML=(D.servicos||[]).map((s,i)=>`<option value="${esc((DADOS.servicos[i]||s).nome)}">${esc(s.nome)}</option>`).join("")+`<option value="Ainda não sei">${esc(U.naoSei)}</option>`;
     if(antes>0)sel.selectedIndex=antes;
+    const pz=$("fPrazo"),antesPz=pz.selectedIndex;
+    pz.innerHTML=U.prazos.map((p,i)=>`<option value="${esc(UI.pt.prazos[i])}">${esc(p)}</option>`).join("");
+    if(antesPz>0)pz.selectedIndex=antesPz;
     $("fIdioma").value=en?"en":"pt";}
 
   if(primeira){
@@ -710,7 +715,7 @@ $("formLead").addEventListener("submit",async e=>{
   try{
     const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
     if(!r.ok)throw new Error(r.status);
-    try{window.umami&&umami.track("Formulário enviado",{servico:f.servico.value})}catch(e){}
+    try{window.umami&&umami.track("Formulário enviado",{servico:f.servico.value,prazo:f.prazo.value})}catch(e){}
     f.classList.add("enviado");f.innerHTML=`<p class="obrigada">${esc(U.obrigada)}</p><p>${esc(U.obrigadaTxt)}</p>`;
   }catch(err){st.className="status erro";st.textContent=U.erro;bt.disabled=false}
 });
